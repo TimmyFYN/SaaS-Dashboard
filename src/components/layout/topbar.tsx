@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { Search, Bell, Command, Sun, Moon, Laptop } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -54,12 +54,10 @@ export function Topbar() {
         <div className="flex items-center gap-2 ml-auto">
           {/* Theme Toggle */}
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="rounded-full">
-                <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                <span className="sr-only">Toggle theme</span>
-              </Button>
+            <DropdownMenuTrigger className={buttonVariants({ variant: "ghost", size: "icon", className: "rounded-full" })}>
+              <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+              <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <span className="sr-only">Toggle theme</span>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="rounded-xl">
               <DropdownMenuItem onClick={() => setTheme("light")}>
@@ -84,13 +82,11 @@ export function Topbar() {
 
           {/* User Profile */}
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-10 w-10 rounded-full">
-                <Avatar className="h-10 w-10 ring-2 ring-transparent transition-all hover:ring-primary">
-                  <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User avatar" />
-                  <AvatarFallback>TD</AvatarFallback>
-                </Avatar>
-              </Button>
+            <DropdownMenuTrigger className={buttonVariants({ variant: "ghost", className: "relative h-10 w-10 p-0 rounded-full" })}>
+              <Avatar className="h-10 w-10 ring-2 ring-transparent transition-all hover:ring-primary">
+                <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User avatar" />
+                <AvatarFallback>TD</AvatarFallback>
+              </Avatar>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56 rounded-xl" align="end" forceMount>
               <DropdownMenuLabel className="font-normal">

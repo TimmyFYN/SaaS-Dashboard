@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Search, Bell, Command, Sun, Moon, Laptop } from "lucide-react";
+import { Search, Bell, Command, Sun, Moon, Laptop, LayoutDashboard, Settings, CreditCard } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Input } from "@/components/ui/input";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -88,7 +88,7 @@ export function Topbar() {
                 <AvatarFallback>TD</AvatarFallback>
               </Avatar>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56 rounded-xl" align="end" forceMount>
+            <DropdownMenuContent className="w-56 rounded-xl" align="end">
               <DropdownMenuLabel className="font-normal">
                 <div className="flex flex-col space-y-1">
                   <p className="text-sm font-medium leading-none">Timmy Doe</p>
